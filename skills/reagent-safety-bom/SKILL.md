@@ -30,4 +30,4 @@ description: 시약 안전성 판정·대체 조사·발주 BOM 파이프라인.
 
 - BOM 표(발주분) + 재고 사용분 + 선배 확인 질문지.
 - SOP(09/09b/17 계열)에 판정 반영은 lab-runsheet-sop 모드 A 규칙으로.
-- Notion 게시 시 `../_shared/notion-conventions.md` 적용. 변경 서술("뺐다/대체한다") 금지 — 현재형 구성만.
+- Notion 게시 시 프로젝트의 Notion 작성 규약을 적용한다. BOM 작성은 실제 주문 권한을 뜻하지 않는다. 변경 서술("뺐다/대체한다") 금지 — 현재형 구성만.

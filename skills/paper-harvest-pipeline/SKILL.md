@@ -1,6 +1,6 @@
 ---
 name: paper-harvest-pipeline
-description: "논문 PDF 확보·풀텍스트 변환·다중 축적처 편입. DOI 목록, 받은 PDF, 단일 논문, ILL 목록을 처리한다. 검색은 paper-lookup/research-lookup, 체계적 문헌조사는 literature-review 소관."
+description: "논문 PDF 확보·풀텍스트 변환·다중 축적처 편입. DOI 목록, 받은 PDF, 단일 논문, ILL 목록을 처리한다. 검색과 체계적 문헌조사는 다루지 않는다."
 ---
 
 # paper-harvest-pipeline
@@ -11,16 +11,16 @@ description: "논문 PDF 확보·풀텍스트 변환·다중 축적처 편입. D
 ## 1. DOI 전건 재검증
 
 서치 에이전트 자가보고 불신. 편입 전 Crossref로 전건 재조회 — title 대조, `title_mismatch` 잡기.
-수기 전사 DOI는 환각 전과 있음(lessons/2026-08-12-hand-transcribed-dois-hallucinate).
+수기 전사 DOI는 환각 전과 있음([교훈 기록](https://github.com/steven0224-glitch/claude-harness/blob/main/lessons/2026-08-12-hand-transcribed-dois-hallucinate.md)).
 
 ## 2. 수확 사다리 (위에서부터, 실패 시 다음 단)
 
-1. **OA 직수확** — repository 우선(lessons/2026-08-12-oa-pdf-harvest-repository-first), Unpaywall/출판사 OA.
+1. **OA 직수확** — repository 우선, Unpaywall/출판사 OA.
 2. **로욜라(교내 프록시) 크롬 탭** — 사용자가 로그인해 둔 탭 경유.
    - 로그인 탭 절대 닫지 말 것. 논문 탭만 닫는다.
    - 쿨다운 걸리면 대기열로 빼고 나중에 재시도(즉시 실패 처리 금지).
    - 다운로드 폴더 기준선 잡고, 매 건 `%PDF` 매직 + 파일 크기 실확인.
-   - Alt-click·다운로드 차단 함정: lessons/2026-08-19-chrome-session-pdf-harvest-altclick-and-download-blocks.
+   - Alt-click·여러 파일 다운로드 차단에 주의한다.
 3. **사용자 1클릭 몫** — CAPTCHA·결제 장벽은 우회 금지, "이 링크는 직접 받아달라"로 명시적 핸드오프.
 4. **ILL 신청목록** — 최종 폴백. 저널·권호·페이지·DOI 완비 md로 정리, 현재 연구에서의 필요 시점·우선순위 표기.
 
@@ -51,5 +51,5 @@ description: "논문 PDF 확보·풀텍스트 변환·다중 축적처 편입. D
 ## 환경 노트
 
 - 대형 팬아웃은 데스크탑에서(노트북 Claude Desktop 크래시 전례 2회).
-- papers_md는 Obsidian 03_papers와 정션 관계 — 자기복사 금지(lessons/2026-08-27-obsidian-03papers-is-junction).
-- Notion 게시가 따라오면 `../_shared/notion-conventions.md` 적용.
+- papers_md는 Obsidian 03_papers와 정션 관계 — 자기복사 금지.
+- Notion 게시가 따라오면 프로젝트의 Notion 작성 규약을 적용한다.
